@@ -1,0 +1,4 @@
+P001|Sensei Tanaka|Damaged Mats|[Dojo A] Two mats near the entrance are torn and slippery|2026-11-28|Resolved|John Smith|Mats replaced|2026-11-30
+P002|Sensei Tanaka|Lighting|[Main Hall] Three ceiling lights flicker during evening classes|2026-11-30|In Progress|John Smith|Electrician booked||
+P003|Sensei Tanaka|Air-Conditioning|[Dojo A] Air-conditioner leaks water onto the training floor|2026-12-02|Pending|||
+P004|Sensei Mori|Broken Equipment|[Dojo B] Heavy punching bag chain is loose|2026-12-01|Pending|||
