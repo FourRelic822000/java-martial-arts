@@ -1,5 +1,0 @@
-RT001|S001|Sensei Tanaka|C001|5|Clear explanations and great drills|2026-11-25
-RT002|S002|Sensei Tanaka|C001|4|Good class but a bit rushed at the end|2026-11-25
-RT003|S003|Sensei Tanaka|C007|5|Very patient with beginners|2026-11-18
-RT004|S004|Sensei Tanaka|C007|3|Warm-up was too long|2026-11-19
-RT005|S001|Sensei Mori|C002|4|Solid throws practice|2026-11-27

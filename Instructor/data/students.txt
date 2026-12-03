@@ -1,6 +1,0 @@
-S001|Aisha Rahman|012-3456789|aisha@mail.com|Karate
-S002|Daniel Lim|013-2233445|daniel@mail.com|Karate
-S003|Priya Nair|014-5566778|priya@mail.com|Judo
-S004|Haziq Ismail|016-7788990|haziq@mail.com|Taekwondo
-S005|Mei Ling Tan|017-1122334|meiling@mail.com|Judo
-S006|Jonathan Lee|018-9988776|jonathan@mail.com|MMA
