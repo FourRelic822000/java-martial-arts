@@ -16,12 +16,16 @@ import sdams.attendance.service.AttendanceService; // business-logic class used 
 
 /**
  * Main window of the Attendance Officer role. It only shows this role's menu (three tabs).
- * The group's login screen should open it with: new AttendanceOfficerFrame(officerName).setVisible(true)
+ * The group's login screen opens it with: new AttendanceOfficerFrame(officerName, onLogout).setVisible(true)
  */
 public class AttendanceOfficerFrame extends JFrame { // inheritance: our window IS-A JFrame
     private static final long serialVersionUID = 1L; // version id used when serializing the object
 
-    public AttendanceOfficerFrame(String officerName) { // constructor: runs when a new frame is created
+    public AttendanceOfficerFrame(String officerName) { // stand-alone use: logout just closes the window
+        this(officerName, () -> { }); // constructor chaining with an empty logout action
+    } // end of constructor
+
+    public AttendanceOfficerFrame(String officerName, Runnable onLogout) { // used by the group login screen
         super("SDAMS - Attendance Officer"); // call the parent JFrame constructor to set the title
         AttendanceService service = new AttendanceService(officerName); // create the shared service object
 
@@ -51,6 +55,9 @@ public class AttendanceOfficerFrame extends JFrame { // inheritance: our window 
         add(tabs, BorderLayout.CENTER); // tabs fill the main area of the window
 
         // In the full system this would return to the shared login screen.
-        logout.addActionListener(e -> dispose()); // lambda event handler: close this window on click
+        logout.addActionListener(e -> { // runs when Logout is clicked
+            dispose(); // close this window
+            onLogout.run(); // e.g. show the login screen again
+        }); // end of listener
     } // end of constructor
 } // end of class

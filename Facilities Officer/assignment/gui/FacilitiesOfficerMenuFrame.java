@@ -12,6 +12,10 @@ public class FacilitiesOfficerMenuFrame extends JFrame {
     private String currentOfficerName = "John Smith";
 
     public FacilitiesOfficerMenuFrame() {
+        this(() -> System.exit(0));   // stand-alone use: logout closes the program
+    }
+
+    public FacilitiesOfficerMenuFrame(Runnable onLogout) {
         setTitle("SDAMS - Facilities Officer Menu");
         setSize(400, 300);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -72,7 +76,11 @@ public class FacilitiesOfficerMenuFrame extends JFrame {
         btnLogout.addActionListener((ActionEvent e) -> {
             int confirm = JOptionPane.showConfirmDialog(this, "Are you sure you want to logout?", "Logout", JOptionPane.YES_NO_OPTION);
             if (confirm == JOptionPane.YES_OPTION) {
-                System.exit(0);
+                // close this menu and any Equipment / Problem / Report windows
+                for (Window w : Window.getWindows()) {
+                    w.dispose();
+                }
+                onLogout.run();
             }
         });
     }

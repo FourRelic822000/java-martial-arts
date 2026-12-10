@@ -43,12 +43,12 @@ public final class SampleData { // final utility class with only static methods
         StudentRepository studentRepo = new StudentRepository(); // repository for students.txt
         if (!studentRepo.fileExists()) { // seed only when missing
             List<StudentInfo> students = new ArrayList<>(); // list of demo students
-            students.add(new StudentInfo("S001", "Aisha Rahman")); // demo student 1
-            students.add(new StudentInfo("S002", "Daniel Lim")); // demo student 2
-            students.add(new StudentInfo("S003", "Priya Nair")); // demo student 3
-            students.add(new StudentInfo("S004", "Haziq Ismail")); // demo student 4
-            students.add(new StudentInfo("S005", "Mei Ling Tan")); // demo student 5
-            students.add(new StudentInfo("S006", "Jonathan Lee")); // demo student 6
+            students.add(new StudentInfo("S001", "Aisha Rahman", "012-000001", "s001@example.com", "Karate")); // demo student 1
+            students.add(new StudentInfo("S002", "Daniel Lim", "012-000002", "s002@example.com", "Karate")); // demo student 2
+            students.add(new StudentInfo("S003", "Priya Nair", "012-000003", "s003@example.com", "Judo")); // demo student 3
+            students.add(new StudentInfo("S004", "Haziq Ismail", "012-000004", "s004@example.com", "Taekwondo")); // demo student 4
+            students.add(new StudentInfo("S005", "Mei Ling Tan", "012-000005", "s005@example.com", "Judo")); // demo student 5
+            students.add(new StudentInfo("S006", "Jonathan Lee", "012-000006", "s006@example.com", "MMA")); // demo student 6
             studentRepo.saveAll(students); // write the students to students.txt
         } // end of if
 

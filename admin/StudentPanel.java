@@ -7,7 +7,7 @@ import java.util.ArrayList;
 
 // Manage Students: add, view, search, update, delete
 public class StudentPanel extends JPanel {
-    private static final String FILE = "students.txt";
+    private static final String FILE = "data/students.txt";
     private ArrayList<Student> studentList = new ArrayList<>();
 
     private JTextField txtId = new JTextField();

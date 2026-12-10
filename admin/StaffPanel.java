@@ -7,7 +7,7 @@ import java.util.ArrayList;
 
 // Manage Staff: add, view, search, update, delete (Instructor / Facilities Officer)
 public class StaffPanel extends JPanel {
-    private static final String FILE = "staff.txt";
+    private static final String FILE = "data/staff.txt";
     private ArrayList<Staff> staffList = new ArrayList<>();
 
     private JTextField txtId = new JTextField();

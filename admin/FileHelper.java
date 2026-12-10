@@ -1,6 +1,7 @@
 package sdams.admin;
 
 import java.io.*;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 
 // Simple helper to read and write text files
@@ -12,7 +13,7 @@ public class FileHelper {
         if (!file.exists()) {
             return lines;   // no file yet = no data
         }
-        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(file, StandardCharsets.UTF_8))) {
             String line;
             while ((line = reader.readLine()) != null) {
                 if (!line.trim().isEmpty()) {
@@ -26,7 +27,11 @@ public class FileHelper {
     }
 
     public static void writeLines(String fileName, ArrayList<String> lines) {
-        try (PrintWriter writer = new PrintWriter(new FileWriter(fileName))) {
+        File parent = new File(fileName).getParentFile();
+        if (parent != null) {
+            parent.mkdirs();   // create the data folder on first save
+        }
+        try (PrintWriter writer = new PrintWriter(new FileWriter(fileName, StandardCharsets.UTF_8))) {
             for (String line : lines) {
                 writer.println(line);
             }
